@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruce Sangster — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --accent: #c8b560;
+      --text: #e8e4dc;
+      --muted: #888;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(15,15,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4rem;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 360px;
+      height: 580px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 35% center;
+      display: block;
+      filter: grayscale(15%) contrast(1.05);
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 0.5px solid var(--border);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -1rem;
+      left: -1rem;
+      right: 1rem;
+      top: 1rem;
+      border: 0.5px solid var(--accent);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 42ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 2rem;
+      background: var(--accent);
+      color: #0f0f0f;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .hero-cta:hover { opacity: 0.85; }
+
+    /* SECTIONS */
+    section {
+      padding: 8rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 4rem;
+    }
+
+    /* WORK GRID */
+    #work {
+      border-top: 0.5px solid var(--border);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .work-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .work-card:hover { background: var(--surface); }
+
+    .work-card-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .work-card-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      position: relative;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    .work-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .work-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .work-card-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border: 0.5px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    #about {
+      border-top: 0.5px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-bio {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .about-bio p + p { margin-top: 1.25rem; }
+
+    .skills-list {
+      list-style: none;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .skills-list li {
+      padding: 1rem 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skills-list li span {
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* CONTACT */
+    #contact {
+      border-top: 0.5px solid var(--border);
+      text-align: center;
+    }
+
+    .contact-email {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 3.5rem);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 0.5px solid var(--accent);
+      padding-bottom: 0.25rem;
+      transition: color 0.2s;
+    }
+
+    .contact-email:hover { color: var(--accent); }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover { color: var(--text); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 0 1.5rem;
+        padding-top: 6rem;
+        gap: 2rem;
+        min-height: unset;
+        padding-bottom: 4rem;
+      }
+      .hero-image-wrap {
+        width: 100%;
+        order: -1;
+        padding-top: 0;
+        height: 50vw;
+        min-height: 220px;
+      }
+      .hero-image-wrap img {
+        height: 100%;
+        max-height: unset;
+      }
+      section { padding: 5rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav>
+    <a class="nav-logo" href="#">Bruce Sangster</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">Available for work · Based in Glasgow</p>
+      <h1>Creating Freely. <em></em></h1>
+      <p class="hero-desc">
+        <!-- EDIT: Write 1–2 sentences about what you do -->
+       Producer, DJ and Musician building ideas from the source
+      </p>
+      <a class="hero-cta" href="#work">View my work →</a>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="ADD BRUCE PRESS.jpg" alt="Bruce Sangster" />
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work">
+    <p class="section-label">Selected work</p>
+    <h2 class="section-title">Previous Releases</h2>
+
+    <div class="work-grid">
+
+      <!-- PROJECT 1 — duplicate this block for more projects -->
+      <div class="work-card">
+        <p class="work-card-num">01</p>
+        <div class="work-card-img">
+          <!-- OPTION A: drop in an image -->
+          <img src="losing you cover.jpg" alt="Losing You cover" />
+          <!-- OPTION B: placeholder text while you find an image -->
+          [ project image ]
+        </div>
+        <h3>Losing You</h3>
+        <p>'Losing You' is a chilled house track made for early mornings and late nights. Co-Produced by me and Chopper, this one was released on Sol 'Y' Playa Label. </p>
+        <div class="work-card-tags">
+          <span class="tag">Tag one</span>
+          <span class="tag">Tag two</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="work-card">
+        <p class="work-card-num">02</p>
+        <div class="work-card-img">
+           <img src="push and shove cover.jpg" alt="Push & Shove cover" />
+        </div>
+        <h3>Push & Shove</h3>
+        <p>''Push & Shove' is the debut single by Tracers, featuring me on drums. Recorded at Abbey Road Studios, the track reached No. 1 in the iTunes Alternative Charts following its release in February 2024.</p>
+        <div class="work-card-tags">
+          <span class="tag">Tag one</span>
+          <span class="tag">Tag two</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="work-card">
+        <p class="work-card-num">03</p>
+        <div class="work-card-img">
+           <img src="Anyone But Him Cover.jpeg" alt="Anyone But Him Cover" />
+        </div>
+        <h3>Anyone But Him</h3>
+        <p>'Anyone But Him' is a following single by Tracers featuring myself on drums. This song was recorded at Metropolis Studios in London with Producer Tayte Nickols - who won the MPG breakthrough producer of the year for 2024.</p>
+        <div class="work-card-tags">
+          <span class="tag">Tag one</span>
+          <span class="tag">Tag two</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div>
+      <p class="section-label">About me</p>
+      <h2 class="section-title">Who am I?</h2>
+      <div class="about-bio">
+        <!-- EDIT: Replace with your own bio -->
+        <p> I'm a Producer/DJ based in Glasgow, making music for 7 years. My sound currently gravitates towards Dance and Trip Hop, though I'm open to anything.</p>
+        <p> I produce records for artists. Getting an accurate representation of an artist's vision is everything — I find real joy in that process, and I believe anyone can create meaningful art when they stay true to themselves. </p>
+        <p>I also hold a Bachelor's degree in Mechanical Engineering from the University of Glasgow, and that mindset for learning new skills and workflows has fed directly into my music.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label">Skills &amp; tools</p>
+      <!-- EDIT: Add / remove skills as needed -->
+      <ul class="skills-list">
+        <li>Production (Ableton) <span>Advanced</span></li>
+        <li>Production (FL Studio) <span>Advanced</span></li>
+        <li>Drums <span>Advanced</span></li>
+        <li>Guitar <span>Advanced</span></li>
+        <li>Singing <span>Proficient</span></li>
+        <li>Songwriting <span>Advanced</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title">Let's work together</h2>
+    <!-- EDIT: Replace with your email -->
+    <a class="contact-email" href="mailto:brucesangstermusic@gmail.com">brucesangstermusic@gmail.com</a>
+    <ul class="social-links">
+      <!-- EDIT: Replace # with your actual profile URLs -->
+      <li><a href="https://www.linkedin.com/in/bruce-sangster-b2a112312/">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/bruce_sangster_/">Instagram</a></li>
+      
+    </ul>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <span>© 2026 Bruce Sangster</span>
+    <span>Built by hand · Glasgow, Scotland</span>
+  </footer>
+
+</body>
+</html>
